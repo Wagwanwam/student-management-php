@@ -1,0 +1,16 @@
+<?php $tieuDe = "Thêm mới sinh viên"; include(__DIR__ . "/_header.html"); ?>
+<div class="khung-form">
+    <h3>Thêm mới sinh viên</h3>
+    <?php include(__DIR__ . "/_loi.html"); ?>
+    <form method="post" action="C_SinhVien.php?mod=them">
+        <?php $cheDo = "them"; include(__DIR__ . "/_form_sinhvien.html"); ?>
+        <div class="dong">
+            <span></span>
+            <div class="nhom-nut">
+                <button type="submit" class="nut">Thêm mới</button>
+                <a href="C_SinhVien.php" class="nut">Quay lại</a>
+            </div>
+        </div>
+    </form>
+</div>
+<?php include(__DIR__ . "/_footer.html"); ?>

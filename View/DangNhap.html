@@ -1,0 +1,24 @@
+<?php $tieuDe = "Đăng nhập hệ thống"; include(__DIR__ . "/_header.html"); ?>
+<div class="khung-form">
+    <h3>Đăng nhập hệ thống</h3>
+    <?php include(__DIR__ . "/_loi.html"); ?>
+    <form method="post" action="C_SinhVien.php?mod=dangnhap">
+        <div class="dong">
+            <label for="tendangnhap">Tên đăng nhập</label>
+            <input class="o-nhap" type="text" id="tendangnhap" name="tendangnhap"
+                   value="<?= h($tenDangNhap) ?>" maxlength="100" required autofocus>
+        </div>
+        <div class="dong">
+            <label for="matkhau">Mật khẩu</label>claude
+            <input class="o-nhap" type="password" id="matkhau" name="matkhau" required>
+        </div>
+        <div class="dong">
+            <span></span>
+            <div class="nhom-nut">
+                <button type="submit" class="nut">Đăng nhập</button>
+                <button type="reset" class="nut">Hủy</button>
+            </div>
+        </div>
+    </form>
+</div>
+<?php include(__DIR__ . "/_footer.html"); ?>

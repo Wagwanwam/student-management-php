@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= h($tieuDe) ?></title>
+    <link rel="stylesheet" href="../View/style.css">
+</head>
+<body>
+<div class="banner">
+    <h1><a href="C_SinhVien.php">QUẢN LÝ SINH VIÊN</a></h1>
+    <?php if (!empty($_SESSION["nguoidung"])): ?>
+        <div class="xin-chao">Xin chào, <b><?= h($_SESSION["nguoidung"]) ?></b> | <a href="C_SinhVien.php?mod=dangxuat">Đăng xuất</a></div>
+    <?php endif; ?>
+</div>
+<div class="noi-dung">

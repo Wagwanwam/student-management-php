@@ -1,0 +1,48 @@
+<?php $tieuDe = "Danh sách sinh viên"; include(__DIR__ . "/_header.html"); ?>
+<?php if ($thongbao): ?>
+    <div class="tb tb-<?= $thongbao[0] ?>"><?= h($thongbao[1]) ?></div>
+<?php endif; ?>
+
+<div class="thanh-cong-cu">
+    <form method="get" action="C_SinhVien.php" class="loc-khoa">
+        <input type="hidden" name="mod" value="xem">
+        <select name="khoa" class="o-nhap o-chon">
+            <option value="">-- Chọn khoa --</option>
+            <?php foreach ($dsKhoa as $ma => $ten): ?>
+                <option value="<?= h($ma) ?>" <?= (string)$ma === $khoa ? "selected" : "" ?>><?= h($ten) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="nut">Xem</button>
+    </form>
+    <a href="C_SinhVien.php?mod=them" class="nut">Thêm mới</a>
+</div>
+
+<table class="bang">
+    <thead>
+    <tr><th>MSV</th><th>Họ và tên</th><th>Giới tính</th><th>Khoa</th><th></th><th></th></tr>
+    </thead>
+    <tbody>
+    <?php foreach ($dsSinhVien as $sv): ?>
+        <tr>
+            <td><?= h($sv->maSV) ?></td>
+            <td><?= h($sv->hoTen) ?></td>
+            <td><?= h($sv->gioiTinh) ?></td>
+            <td><?= h($sv->tenKhoa) ?></td>
+            <td class="icon">
+                <a href="C_SinhVien.php?mod=sua&amp;id=<?= urlencode($sv->maSV) ?>" title="Sửa">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.1 1.3a1 1 0 0 1 1.4 0l1.2 1.2a1 1 0 0 1 0 1.4L7.2 11.4 4.4 12l.6-2.8z"/><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2H8v1.3H2.5a.2.2 0 0 0-.2.2v10c0 .1.1.2.2.2h10a.2.2 0 0 0 .2-.2V8H14v5.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 13.5z"/></svg>
+                </a>
+            </td>
+            <td class="icon">
+                <a href="C_SinhVien.php?mod=xoa&amp;id=<?= urlencode($sv->maSV) ?>" title="Xoá">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 1h5l.6 1.2H14v1.5H2V2.2h2.9z"/><path d="M3 5h10l-.8 9.1a1 1 0 0 1-1 .9H4.8a1 1 0 0 1-1-.9zm3 1.5v7h1.2v-7zm2.8 0v7H10v-7z"/></svg>
+                </a>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    <?php if (!$dsSinhVien): ?>
+        <tr><td colspan="6" class="trong">Không có sinh viên nào.</td></tr>
+    <?php endif; ?>
+    </tbody>
+</table>
+<?php include(__DIR__ . "/_footer.html"); ?>

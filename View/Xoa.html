@@ -1,0 +1,16 @@
+<?php $tieuDe = "Xóa sinh viên: " . $sv->hoTen; include(__DIR__ . "/_header.html"); ?>
+<div class="khung-form">
+    <h3><?= h($tieuDe) ?></h3>
+    <!-- Trang này chính là bước xác nhận; xoá thật bằng POST khi bấm Xác nhận -->
+    <form method="post" action="C_SinhVien.php?mod=xoa">
+        <?php $cheDo = "xoa"; include(__DIR__ . "/_form_sinhvien.html"); ?>
+        <div class="dong">
+            <span></span>
+            <div class="nhom-nut">
+                <button type="submit" class="nut">Xác nhận</button>
+                <a href="C_SinhVien.php" class="nut">Quay lại</a>
+            </div>
+        </div>
+    </form>
+</div>
+<?php include(__DIR__ . "/_footer.html"); ?>

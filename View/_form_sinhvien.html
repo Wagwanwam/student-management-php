@@ -1,0 +1,36 @@
+<?php
+// Các ô nhập dùng chung cho Thêm / Sửa / Xoá.
+// $cheDo: "them" (nhập hết) | "sua" (khoá Mã SV) | "xoa" (chỉ xem, khoá tất cả)
+$khoaMaSV = $cheDo !== "them";
+$chiXem   = $cheDo === "xoa";
+?>
+<div class="dong">
+    <label for="masv">Mã SV</label>
+    <input class="o-nhap" type="text" id="masv" name="masv" value="<?= h($sv->maSV) ?>"
+           maxlength="15" <?= $khoaMaSV ? "readonly" : "required autofocus" ?>>
+</div>
+<div class="dong">
+    <label for="hoten">Họ tên</label>
+    <input class="o-nhap" type="text" id="hoten" name="hoten" value="<?= h($sv->hoTen) ?>"
+           maxlength="100" <?= $chiXem ? "disabled" : "required" ?>>
+</div>
+<div class="dong">
+    <label>Giới tính</label>
+    <div class="chon-gt">
+        <?php foreach (["Nam", "Nữ"] as $gt): ?>
+            <label>
+                <input type="radio" name="gioitinh" value="<?= $gt ?>"
+                    <?= $sv->gioiTinh === $gt ? "checked" : "" ?> <?= $chiXem ? "disabled" : "" ?>> <?= $gt ?>
+            </label>
+        <?php endforeach; ?>
+    </div>
+</div>
+<div class="dong">
+    <label for="makhoa">Khoa</label>
+    <select class="o-nhap" id="makhoa" name="makhoa" <?= $chiXem ? "disabled" : "required" ?>>
+        <option value="">-- Chọn khoa --</option>
+        <?php foreach ($dsKhoa as $ma => $ten): ?>
+            <option value="<?= h($ma) ?>" <?= (string)$ma === $sv->maKhoa ? "selected" : "" ?>><?= h($ten) ?></option>
+        <?php endforeach; ?>
+    </select>
+</div>
