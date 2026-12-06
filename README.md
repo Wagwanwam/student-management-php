@@ -29,16 +29,16 @@ Model/        KetNoi.php            – shared database connection
               M_NguoiDung.php       – login check
               E_SinhVien.php        – student entity
 View/         *.html, style.css     – page templates
-database/     TestCNW.sql           – schema and sample data
+database/     ck1.sql               – schema and sample data
 ```
 
 ## Running locally (XAMPP)
 
 1. Copy this folder to `htdocs/CK1`.
 2. Start Apache and MySQL in the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`, go to **Import**, choose `database/TestCNW.sql` and run it.
+3. Open `http://localhost/phpmyadmin`, go to **Import**, choose `database/ck1.sql` and run it.
 4. Open `http://localhost/CK1/` and log in with the demo account:
    `admin@example.com` / `Demo@123`.
 
 The database connection is set in `Model/KetNoi.php` (XAMPP defaults: user `root`, empty password,
-database `TestCNW`).
+database `ck1`).

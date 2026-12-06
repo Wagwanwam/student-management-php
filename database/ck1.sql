@@ -1,9 +1,9 @@
 -- =====================================================
--- CSDL TestCNW - Quản lý sinh viên (PHP MVC)
+-- CSDL ck1 - Quản lý sinh viên (PHP MVC)
 -- Import: http://localhost/phpmyadmin -> tab "Nhập" -> chọn file này -> "Nhập"
 -- =====================================================
-CREATE DATABASE IF NOT EXISTS TestCNW CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE TestCNW;
+CREATE DATABASE IF NOT EXISTS ck1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ck1;
 
 DROP TABLE IF EXISTS sinhvien;
 DROP TABLE IF EXISTS khoa;

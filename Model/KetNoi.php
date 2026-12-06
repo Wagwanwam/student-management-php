@@ -5,11 +5,11 @@ function ketNoi()
     static $link = null;
     if ($link === null) {
         try {
-            $link = mysqli_connect("localhost", "root", "", "TestCNW");
+            $link = mysqli_connect("localhost", "root", "", "ck1");
             mysqli_set_charset($link, "utf8mb4");   // hiển thị đúng tiếng Việt
         } catch (mysqli_sql_exception $ex) {
             die("Không thể kết nối CSDL: " . htmlspecialchars($ex->getMessage())
-                . "<br>Kiểm tra: đã Start MySQL trong XAMPP và đã Import file database/TestCNW.sql chưa?");
+                . "<br>Kiểm tra: đã Start MySQL trong XAMPP và đã Import file database/ck1.sql chưa?");
         }
     }
     return $link;
